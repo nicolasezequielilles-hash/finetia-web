@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FINETIA Controller Virtual</title>
+<meta name="description" content="Armamos el tablero financiero de tu PyME desde cero: flujo de caja de 13 semanas, deuda, cobranzas, portal para socios y un Controller Virtual, con tus extractos y tu sistema de siempre.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310221E'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='40' fill='%23DDA84E'%3EF%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#10221E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://finetia.com.ar/">
+<meta property="og:title" content="FINETIA · Armamos el tablero financiero de tu PyME desde cero">
+<meta property="og:description" content="Flujo de caja de 13 semanas, deuda, cobranzas, portal para socios y un Controller Virtual, con tus extractos y tu sistema de siempre.">
+<meta property="og:image" content="https://finetia.com.ar/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_AR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: un estudio de finanzas serio que presenta su producto; sobrio, preciso, con orgullo de oficio
+   IDEA   el libro de caja del tesorero: hojas rayadas, cifras que cierran al peso, y la pantalla real de FINETIA
+   PICTURE la ventana de la app con el flujo de 13 semanas vivo; abajo, cada módulo con su propia pantalla
+   COLOUR verde profundo de la app como campo dominante, bronce de acento, verde agua y óxido sólo para datos
+   TYPE   Newsreader (la marca) para títulos y cifras grandes, IBM Plex Sans para texto y tablas
+   LAYOUT laptop: título y bajada arriba, ventana a todo el ancho; módulos en filas alternadas; teléfono: todo apilado */
+:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#0C1B17);--sand:light-dark(#F5F0E3,#112620);--surf:light-dark(#FFFFFF,#16302A);--ink:light-dark(#17241E,#F2ECDA);--mut:light-dark(#5F5847,#B3AA92);--line:light-dark(#E3DAC3,#2B4A41);--brass:light-dark(#87591A,#DDA84E);--deep:#10221E;--deep2:#16302A;--deep3:#1C3A32;--dline:#2B4A41;--dink:#F2ECDA;--dmut:#B3AA92;--gold:#DDA84E;--dteal:#5DAE9D;--drust:#E8705F;--sandc:#B9AE93;--serif:'Newsreader',Georgia,serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;letter-spacing:-.015em;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,3.8vw,46px)}
+h3{font-size:22px;line-height:1.2}
+p{margin:0}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(52px,7vw,104px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+.lead{font-size:18px;color:var(--mut);max-width:60ch;margin-top:16px}
+.dark{background:var(--deep);color:var(--dink)}
+.dark .lead{color:var(--dmut)}
+.sand{background:var(--sand)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:9px;font:600 16px/1 'IBM Plex Sans',sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent;white-space:nowrap}
+.btn.gold{background:var(--gold);color:#10221E}
+.btn.gold:hover{background:#EABB66}
+.btn.ghost{border-color:#DDA84E80;color:var(--dink);background:transparent}
+.btn.ghost:hover{border-color:var(--gold);background:#DDA84E14}
+.btn.line{border-color:var(--line);color:var(--ink);background:transparent}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:28px;padding:14px max(5vw,16px);background:#10221EF0;backdrop-filter:blur(10px);color:var(--dink);border-bottom:1px solid #2B4A4199}
+nav .mark{font-family:var(--serif);font-weight:600;font-size:25px;color:var(--gold);text-decoration:none;margin-right:auto;letter-spacing:-.01em}
+nav .links{display:flex;gap:26px;font-size:15px}
+nav .links a,nav .in{text-decoration:none;color:var(--dmut)}
+nav .links a:hover,nav .in:hover{color:var(--dink)}
+nav .btn{min-height:42px;padding:0 16px;font-size:15px}
+.hero{background-color:var(--deep);background-image:repeating-linear-gradient(to bottom,transparent 0 35px,#DDA84E0D 35px 36px);padding-top:clamp(36px,5vw,72px)}
+.hero .top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:end}
+.hero h1{font-size:clamp(38px,5.6vw,64px);line-height:1.02;letter-spacing:-.02em}
+.hero .side p{color:var(--dmut);font-size:18px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.checks{list-style:none;display:flex;flex-wrap:wrap;gap:8px 20px;padding:0;margin:18px 0 0;font-size:15px;color:var(--dink)}
+.checks li{display:flex;align-items:center;gap:7px}
+.checks svg{width:17px;height:17px;color:var(--dteal);flex:none}
+.win{margin-top:clamp(32px,4.5vw,56px);background:var(--deep2);border:1px solid var(--dline);border-radius:16px;overflow:hidden}
+.winbar{display:flex;align-items:center;gap:8px;padding:11px 16px;border-bottom:1px solid var(--dline);background:#132A24}
+.winbar i{width:10px;height:10px;border-radius:50%;background:var(--dline);flex:none}
+.winbar .url{margin-left:12px;font-size:13px;color:var(--dmut);background:var(--deep);border:1px solid var(--dline);border-radius:6px;padding:3px 12px}
+.winbar .app{margin-left:auto;font-family:var(--serif);font-weight:600;color:var(--gold);font-size:16px}
+.pbody{padding:clamp(16px,2.4vw,28px)}
+.phead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline;padding-bottom:16px;border-bottom:1px solid var(--dline)}
+.phead strong{font-family:var(--serif);font-size:22px;font-weight:600}
+.phead span{font-size:14px;color:var(--dmut)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:18px 0}
+.kpi .l{font-size:13px;color:var(--dmut)}
+.kpi .v{font-family:var(--serif);font-size:clamp(24px,2.6vw,32px);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.2}
+.kpi .s{font-size:13px;color:var(--dmut)}
+.neg{color:var(--drust)}
+.ctrl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:4px 0 8px}
+.ctrl label{font-size:15px}
+.ctrl output{font-weight:600;font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
+input[type=range]{width:100%;height:44px;accent-color:var(--gold);background:transparent;cursor:pointer}
+.say{font-size:16px;min-height:3.2em}
+.fig{position:relative;height:300px;margin-top:6px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.grow rect{transform-box:fill-box;animation:grow .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes grow{from{transform:scaleY(.02)}to{transform:scaleY(1)}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--dmut);margin-top:12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.note{font-size:13px;color:var(--dmut);margin-top:10px}
+.proof{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
+.proof h2{font-size:clamp(28px,3.2vw,40px)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.facts div{padding:20px 20px 20px 0;border-bottom:1px solid var(--line)}
+.facts div:nth-child(odd){border-right:1px solid var(--line)}
+.facts div:nth-child(even){padding-left:24px}
+.facts b{display:block;font-family:var(--serif);font-size:clamp(32px,3.6vw,46px);font-weight:600;line-height:1.05;color:var(--brass)}
+.facts span{color:var(--mut);font-size:15px}
+.cmp{width:100%;border-collapse:collapse;margin-top:32px}
+.cmp th{font-size:14px;font-weight:600;text-align:left;color:var(--mut);padding:0 16px 10px 0;border-bottom:1px solid var(--line)}
+.cmp td{padding:18px 16px 18px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp td:first-child{font-family:var(--serif);font-weight:600;font-size:20px;width:17%}
+.cmp td:nth-child(2){color:var(--mut);width:36%}
+.cmp td:last-child{font-weight:500}
+.cmp td:last-child::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--brass);margin-right:10px;vertical-align:2px}
+.feat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:center;margin-top:clamp(48px,6vw,88px)}
+.feat.rev{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.feat.rev .txt{order:2}
+.feat h3{font-size:clamp(26px,2.7vw,34px);line-height:1.1}
+.feat .txt p{color:var(--mut);margin-top:14px;font-size:17px}
+.feat ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
+.feat li{display:flex;gap:10px;align-items:flex-start}
+.feat li svg{width:18px;height:18px;color:var(--brass);flex:none;margin-top:4px}
+.vis{background:var(--deep2);color:var(--dink);border:1px solid var(--dline);border-radius:16px;padding:clamp(18px,2.4vw,28px)}
+.vis h4{margin:0;font:600 18px/1.3 var(--serif)}
+.vis .sub{font-size:13px;color:var(--dmut)}
+.vhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;flex-wrap:wrap;margin-bottom:16px}
+.stackbar{display:flex;height:34px;border-radius:6px;overflow:hidden;gap:2px}
+.stackbar span{display:block;height:100%}
+.drows{display:grid;gap:0;margin-top:14px}
+.drows div{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--dline);font-size:15px}
+.drows i{width:11px;height:11px;border-radius:3px}
+.drows .n{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.drows .t{color:var(--dmut);font-size:13px;white-space:nowrap;min-width:5.5em;text-align:right}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.duo div{background:var(--deep3);border-radius:10px;padding:12px 14px}
+.duo b{display:block;font:600 26px/1.15 var(--serif)}
+.duo span{font-size:13px;color:var(--dmut)}
+.inv{width:100%;border-collapse:collapse;font-size:14.5px}
+.inv th{font-weight:500;font-size:13px;color:var(--dmut);text-align:left;padding:0 10px 8px 0;border-bottom:1px solid var(--dline)}
+.inv td{padding:11px 10px 11px 0;border-bottom:1px solid var(--dline);vertical-align:middle}
+.inv .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.inv small{display:block;color:var(--dmut);font-size:12.5px;white-space:nowrap}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.p-ok{background:#5DAE9D26;color:#8FD3C3}
+.p-mid{background:#DDA84E26;color:#EBC27A}
+.p-bad{background:#E8705F2E;color:#F29A8C}
+.kline{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--dline)}
+.kline b{font:600 28px/1 var(--serif)}
+.kline span{color:var(--dmut);font-size:14px}
+.stage{display:grid;place-items:center;background:var(--deep2);border:1px solid var(--dline);border-radius:16px;padding:clamp(24px,4vw,48px) 16px;background-image:repeating-linear-gradient(to bottom,transparent 0 35px,#DDA84E0D 35px 36px)}
+.phone{width:min(310px,100%);border:11px solid #08130F;border-radius:38px;background:#F7F2E7;color:#17241E;overflow:hidden}
+.ph{padding:18px 16px 10px;border-bottom:1px solid #E1D8C0}
+.ph .m{font-family:var(--serif);font-weight:600;color:#A8752A;font-size:18px}
+.ph .t{font-size:13px;color:#6E6553}
+.stamp{margin:12px 16px 0;background:#2B6C5F14;border:1px solid #2B6C5F40;border-radius:8px;padding:8px 10px;font-size:12.5px;color:#22574C;display:flex;gap:8px;align-items:center}
+.stamp svg{width:16px;height:16px;flex:none}
+.pk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px 16px}
+.pk div{background:#FFFDF6;border:1px solid #E1D8C0;border-radius:10px;padding:9px 10px}
+.pk span{font-size:11.5px;color:#6E6553;display:block}
+.pk b{font:600 19px/1.2 var(--serif);white-space:nowrap}
+.pk .r{color:#A13A2B}
+.spark{display:flex;align-items:center;gap:3px;height:78px;margin:2px 16px 0;padding:6px 8px;background:#FFFDF6;border:1px solid #E1D8C0;border-radius:10px;position:relative}
+.spark span{flex:1;align-self:center;border-radius:2px}
+.ptabs{display:flex;justify-content:space-between;padding:12px 16px 16px;font-size:12px;color:#6E6553}
+.ptabs b{color:#A8752A}
+.ai .state{display:inline-flex;align-items:center;gap:6px}
+.ai .diag{margin:4px 0 14px;font-size:15.5px}
+.hall{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.hall li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;background:var(--deep3);border-radius:10px;padding:11px 12px;font-size:15px}
+.seals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.seals div{display:flex;gap:9px;align-items:center;font-size:14px;color:var(--dmut)}
+.seals svg{width:20px;height:20px;color:var(--dteal);flex:none}
+.seals b{color:var(--dink)}
+.aibtns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid var(--dline)}
+.aibtns .btn{min-height:44px}
+#aiMsg{font-size:14px;color:var(--dteal)}
+.more{margin-top:clamp(48px,6vw,80px);padding-top:28px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px;align-items:start}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px;background:var(--bg)}
+.steps{list-style:none;padding:0;margin:48px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;counter-reset:st}
+.steps li{position:relative;padding-top:62px;counter-increment:st}
+.steps li::before{content:counter(st);position:absolute;top:0;left:0;width:46px;height:46px;border-radius:50%;background:var(--deep);color:var(--gold);font:600 21px/46px var(--serif);text-align:center;z-index:1;box-shadow:0 0 0 5px var(--bg)}
+.steps li::after{content:"";position:absolute;top:21px;left:46px;right:-28px;height:4px;background:var(--brass);opacity:.5}
+.steps li:last-child::after{display:none}
+.steps p{color:var(--mut);margin-top:8px}
+.need{margin-top:40px;display:flex;gap:16px;align-items:flex-start;background:var(--sand);border-radius:14px;padding:20px 22px}
+.need svg{width:28px;height:28px;color:var(--brass);flex:none}
+.need p{color:var(--mut)}
+.need strong{color:var(--ink)}
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 48px;margin-top:44px}
+.trust div{border-top:1px solid var(--dline);padding-top:20px}
+.trust svg{width:28px;height:28px;color:var(--gold);margin-bottom:12px}
+.trust h3{font-size:21px}
+.trust p{color:var(--dmut);margin-top:8px}
+.team{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:start}
+.lang{margin-top:22px;color:var(--mut)}
+.lang b{color:var(--ink);font-weight:500}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,34px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 22px}
+.mono{width:76px;height:76px;border-radius:50%;background:var(--deep);color:var(--gold);display:grid;place-items:center;font:600 28px/1 var(--serif)}
+.card .nm{font:600 24px/1.2 var(--serif)}
+.card .rl{color:var(--mut);margin-top:2px}
+.card dl{grid-column:1/-1;margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.card dt{font-size:14px;font-weight:600;color:var(--brass)}
+.card dd{margin:4px 0 0;color:var(--ink)}
+.join{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:start}
+.join .lead{color:var(--dmut)}
+.join ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+.join li{display:flex;gap:10px;color:var(--dink)}
+.join li svg{width:20px;height:20px;color:var(--gold);flex:none;margin-top:3px}
+form{background:var(--surf);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,34px);display:grid;gap:18px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.f label{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+.f label small{font-weight:400;color:var(--mut)}
+.f input,.f select,.f textarea{width:100%;font:16px/1.4 'IBM Plex Sans',sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 12px;min-height:48px}
+.f textarea{min-height:96px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid var(--brass);outline-offset:1px}
+.err{font-size:14px;color:light-dark(#A13A2B,#E8705F);min-height:1.2em}
+.micro{font-size:14px;color:var(--mut)}
+#done{display:none;border:1px solid var(--line);border-radius:10px;padding:18px;background:var(--sand)}
+#done p+p{margin-top:8px}
+#done .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+#done .btn{background:var(--deep);color:var(--dink)}
+#done .btn.line{background:transparent;color:var(--ink)}
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:32px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:600;font-size:17px;padding:18px 0}
+.faq details p{color:var(--mut);padding:0 0 18px}
+.final{text-align:left;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
+.final h2{max-width:20ch}
+footer{background:#0B1916;color:var(--dmut);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:baseline}
+footer .mark{font-family:var(--serif);font-size:24px;font-weight:600;color:var(--gold);margin-right:auto}
+footer a{color:var(--dink)}
+@media(max-width:980px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.trust{grid-template-columns:repeat(2,minmax(0,1fr))}.team,.join,.proof{grid-template-columns:minmax(0,1fr)}.more{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){nav .links{display:none}nav{gap:16px}.hero .top{grid-template-columns:minmax(0,1fr);gap:18px}.feat,.feat.rev{grid-template-columns:minmax(0,1fr)}.feat.rev .txt{order:0}.steps{grid-template-columns:minmax(0,1fr);gap:0}.steps li{padding:0 0 30px 66px}.steps li::after{top:46px;bottom:0;left:21px;right:auto;width:4px;height:auto}.faq{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.trust{grid-template-columns:minmax(0,1fr)}.row2,.duo,.seals{grid-template-columns:minmax(0,1fr)}.ctrl{grid-template-columns:minmax(0,1fr) auto}.ctrl input{grid-column:1/-1;order:3}.fig{height:260px}.facts div,.facts div:nth-child(even){padding:16px 12px 16px 0}.facts div:nth-child(even){padding-left:14px}.cmp thead{display:none}.cmp tr{display:grid;gap:6px;padding:16px 0;border-bottom:1px solid var(--line)}.cmp td{border:0;padding:0;width:auto!important}.cmp td[data-l]::before{content:attr(data-l);display:block;width:auto;height:auto;background:none;margin:0;font-size:13px;font-weight:500;color:var(--mut)}.inv .hide{display:none}nav .in{display:none}.winbar .url{display:none}.card{grid-template-columns:minmax(0,1fr)}.drows div{grid-template-columns:auto minmax(0,1fr) auto}.drows .t{grid-column:2/-1;text-align:left;margin-top:-6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.grow rect{animation:none}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Principal">
+  <a class="mark" href="#inicio">FINETIA</a>
+  <div class="links">
+    <a href="#producto">Producto</a>
+    <a href="#como">Cómo trabajamos</a>
+    <a href="#seguridad">Seguridad</a>
+    <a href="#equipo">Equipo</a>
+    <a href="#preguntas">Preguntas</a>
+  </div>
+  <a class="in" href="https://app.finetia.com.ar">Ingresar</a>
+  <a class="btn gold" href="#contacto">Agendar diagnóstico</a>
+</nav>
+
+<header class="band hero dark" id="inicio">
+  <div class="wrap">
+    <div class="top">
+      <h1>Armamos el tablero financiero de tu PyME desde cero.</h1>
+      <div class="side">
+        <p>Para CFOs, gerentes de finanzas y dueños de PyMEs. Flujo de caja de 13 semanas, deuda, cobranzas y un Controller Virtual que revisa los números cada día, con tus extractos y tu sistema de siempre.</p>
+        <div class="ctas">
+          <a class="btn gold" href="#contacto">Agendar un diagnóstico</a>
+          <a class="btn ghost" href="#producto">Ver el producto</a>
+        </div>
+      </div>
+    </div>
+    <ul class="checks">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Sin cambiar de sistema</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Cifras conciliadas al peso</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Nada se publica sin tu aprobación</li>
+    </ul>
+
+    <section class="win" aria-label="Ejemplo de la pantalla de flujo de caja de FINETIA">
+      <div class="winbar" aria-hidden="true"><i></i><i></i><i></i><span class="url">app.finetia.com.ar</span><span class="app">FINETIA</span></div>
+      <div class="pbody">
+        <div class="phead">
+          <strong>Flujo de caja de las próximas 13 semanas</strong>
+          <span>Empresa Demo S.A., acuerdos con bancos por $ 300 M</span>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><div class="l">Posición hoy</div><div class="v" id="k0"></div><div class="s">neta, con todos los bancos</div></div>
+          <div class="kpi"><div class="l">Punto más bajo</div><div class="v" id="k1"></div><div class="s" id="k1s"></div></div>
+          <div class="kpi"><div class="l">Margen sobre acuerdos</div><div class="v" id="k2"></div><div class="s">en el punto más bajo</div></div>
+          <div class="kpi"><div class="l">Cobranza 13 semanas</div><div class="v" id="k3"></div><div class="s">facturas, cheques y ventas nuevas</div></div>
+        </div>
+        <div class="ctrl">
+          <label for="rng">Cumplimiento de la cobranza</label>
+          <input type="range" id="rng" min="80" max="100" step="1" value="100">
+          <output id="rngv" for="rng">100 %</output>
+        </div>
+        <p class="say" id="say" aria-live="polite"></p>
+        <div class="fig" id="chart" role="img" aria-label="Posición con los bancos al cierre de cada semana, en millones de pesos, contra el límite de los acuerdos"></div>
+        <div class="legend">
+          <span><i style="background:#5DAE9D"></i>Caja a favor</span>
+          <span><i style="background:#B9AE93"></i>Usando el descubierto</span>
+          <span><i style="background:#E8705F"></i>Por encima del límite del acuerdo</span>
+          <span>En millones de pesos</span>
+        </div>
+        <p class="note">Datos de ejemplo de una empresa ficticia. Mové el cumplimiento de la cobranza y mirá cómo cambia el flujo.</p>
+      </div>
+    </section>
+  </div>
+</header>
+
+<section class="band" aria-labelledby="t-proof">
+  <div class="wrap proof">
+    <div>
+      <h2 id="t-proof">Empresas industriales y de la construcción ya gestionan su caja con FINETIA, todos los días.</h2>
+      <p class="lead">No es una maqueta: es la misma herramienta que hoy usan sus gerentes de finanzas, sus socios y sus equipos de cobranzas.</p>
+    </div>
+    <div class="facts">
+      <div><b>13 semanas</b><span>de flujo de caja, semana por semana, por empresa y consolidado</span></div>
+      <div><b>15 controles</b><span>automáticos que cruzan todos los módulos en cada actualización</span></div>
+      <div><b>11:00</b><span>tu informe del día, actualizado solo cada día hábil</span></div>
+      <div><b>Al peso</b><span>cada cifra cierra entre pantallas, y la diferencia se explica</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sand" aria-labelledby="t-cambia">
+  <div class="wrap">
+    <h2 id="t-cambia">Lo que cambia en tu semana</h2>
+    <table class="cmp">
+      <thead><tr><th scope="col">Tema</th><th scope="col">Hoy</th><th scope="col">Con FINETIA</th></tr></thead>
+      <tbody>
+        <tr><td>Flujo de caja</td><td data-l="Hoy">Una planilla que alguien actualiza a mano, cuando puede.</td><td data-l="Con FINETIA">Se recalcula solo cada día hábil, desde tus extractos y tu sistema.</td></tr>
+        <tr><td>Descubierto</td><td data-l="Hoy">Te enterás de que te pasaste cuando llama el banco.</td><td data-l="Con FINETIA">Sabés con semanas de anticipación en cuál vas a quedar corto.</td></tr>
+        <tr><td>Deuda</td><td data-l="Hoy">Cada instrumento en un archivo distinto.</td><td data-l="Con FINETIA">Cauciones, cheques descontados, préstamos, planes de ARCA y proveedores juntos, con su costo.</td></tr>
+        <tr><td>Cobranzas</td><td data-l="Hoy">Las promesas de pago quedan en un mail.</td><td data-l="Con FINETIA">Tu equipo carga la fecha comprometida y el flujo cambia en el momento.</td></tr>
+        <tr><td>Socios</td><td data-l="Hoy">Cada uno tiene una versión distinta de los números.</td><td data-l="Con FINETIA">Entran a su portal y ven el último informe que vos aprobaste.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="band" id="producto" aria-labelledby="t-prod">
+  <div class="wrap">
+    <h2 id="t-prod">Todo lo que tu gerencia financiera mira, en un solo lugar</h2>
+    <p class="lead">Cada módulo lee tus datos reales y se concilia con los demás. Las pantallas de esta sección muestran datos de ejemplo.</p>
+
+    <div class="feat">
+      <div class="txt">
+        <h3>Deuda consolidada y su costo</h3>
+        <p>Todo lo que debés, ordenado por instrumento, con la tasa de cada uno y la tasa ponderada contra la inflación.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Cauciones que se renuevan, cheques descontados y cuotas de préstamos</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Planes de ARCA con la fecha límite de cada cuota</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Agenda de vencimientos de los próximos 60 días</li>
+        </ul>
+      </div>
+      <div class="vis">
+        <div class="vhead"><h4>Deuda total</h4><span class="sub">sin operaciones entre empresas del grupo</span></div>
+        <div class="stackbar" id="dbar" role="img" aria-label="Composición de la deuda por instrumento"></div>
+        <div class="drows" id="drows"></div>
+        <div class="duo">
+          <div><span>TNA ponderada de la deuda financiera</span><b>26,6 %</b></div>
+          <div><span>Contra la inflación de referencia del 21 %</span><b>+5,6 puntos</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feat rev">
+      <div class="txt">
+        <h3>Cobranzas que mueven el flujo en el momento</h3>
+        <p>Tu equipo de cobranzas tiene su propio panel: carga la fecha que prometió cada cliente y el flujo se actualiza solo, sin pasar por vos.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Plazo real de cobro de cada cliente, medido sobre lo cobrado</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Lo que ya entró al banco sale solo de la cartera</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Las facturas en disputa quedan fuera del flujo, a la vista</li>
+        </ul>
+      </div>
+      <div class="vis">
+        <div class="vhead"><h4>Gestión de cobranzas</h4><span class="sub">cartera abierta, 4 de 23 facturas</span></div>
+        <div style="overflow-x:auto">
+          <table class="inv">
+            <thead><tr><th>Cliente</th><th class="n">Importe</th><th class="hide">Fecha comprometida</th><th>Estado</th></tr></thead>
+            <tbody id="invs"></tbody>
+          </table>
+        </div>
+        <div class="kline"><b>33 días</b><span>plazo real de cobro de los últimos 90 días, 14 menos que el trimestre anterior</span></div>
+      </div>
+    </div>
+
+    <div class="feat">
+      <div class="txt">
+        <h3>Un portal para tus socios</h3>
+        <p>Cada socio entra con su usuario y contraseña, desde la computadora o el celular, y ve el último informe que vos revisaste y publicaste. Nada más.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Resumen para leer en un minuto, con lo que hay que mirar</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Flujo, deuda, cobranzas y garantías en sus propias pestañas</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Una dirección propia, como tuempresa.finetia.com.ar</li>
+        </ul>
+      </div>
+      <div class="stage">
+        <div class="phone" role="img" aria-label="Portal de socios en el celular con el informe publicado">
+          <div class="ph"><div class="m">FINETIA</div><div class="t">Grupo Demo, informe del 27/11</div></div>
+          <div class="stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>Aprobado por la Gerencia de Administración y Finanzas</div>
+          <div class="pk">
+            <div><span>Posición hoy</span><b>$ 120 M</b></div>
+            <div><span>Punto más bajo</span><b class="r">−$ 230 M</b></div>
+            <div><span>Deuda total</span><b>$ 1.184 M</b></div>
+            <div><span>Cobranza 13 sem.</span><b>$ 2.095 M</b></div>
+          </div>
+          <div class="spark" id="spark" aria-hidden="true"></div>
+          <div class="ptabs" aria-hidden="true"><b>Resumen</b><span>Flujo</span><span>Deuda</span><span>Cobranzas</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feat rev">
+      <div class="txt">
+        <h3>Un Controller Virtual que revisa todo, y vos decidís</h3>
+        <p>Cada día el sistema cruza los módulos entre sí. Una IA escribe la lectura del informe con lo que encontró, cada cifra que cita se verifica, y vos la aprobás antes de que la vea nadie.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Hallazgos ordenados por prioridad, con preguntas y acciones</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Con un control en alerta, nunca puede decir que todo está bien</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Tus socios pueden preguntarle al informe, y responde solo con lo publicado</li>
+        </ul>
+      </div>
+      <div class="vis ai">
+        <div class="vhead"><h4>Lectura del informe del 27/11</h4><span class="pill p-mid state">Ajustado</span></div>
+        <p class="diag">La caja alcanza, pero con poco margen en enero. El punto más bajo llega en la semana 8 y depende de cobrar a tiempo a dos clientes.</p>
+        <ul class="hall">
+          <li><span class="pill p-bad">Alta</span><span>La semana 8 queda a $ 70 M del límite de los acuerdos con bancos.</span></li>
+          <li><span class="pill p-mid">Media</span><span>Vial Patagonia tiene $ 121,5 M en disputa: quedaron fuera del flujo.</span></li>
+          <li><span class="pill p-ok">Baja</span><span>La deuda financiera cuesta 5,6 puntos más que la inflación de referencia.</span></li>
+        </ul>
+        <div class="seals">
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><b>12 de 12</b> cifras verificadas</span></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span><b>14 controles</b> sin observaciones, 1 con nota</span></div>
+        </div>
+        <div class="aibtns">
+          <button class="btn gold" type="button" id="aiBtn">Aprobar y publicar</button>
+          <span id="aiMsg" aria-live="polite">Borrador: tus socios todavía no lo ven.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="more">
+      <h3>Y también, según lo que necesite tu empresa</h3>
+      <div class="chips">
+        <span>Ventas contra el pronóstico de Comercial</span><span>Obras, órdenes de compra y certificados</span><span>Garantías de los acuerdos bancarios</span><span>Echeqs emitidos y descontados</span><span>Sueldos y aguinaldo en su fecha</span><span>Dólar CCL automático</span><span>Varias empresas consolidadas</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sand" id="como" aria-labelledby="t-como">
+  <div class="wrap">
+    <h2 id="t-como">Cómo armamos tu tablero desde cero</h2>
+    <p class="lead">No hace falta cambiar de sistema ni ordenar nada antes. Partimos de lo que ya tenés y lo dejamos funcionando solo.</p>
+    <ol class="steps">
+      <li><h3>Diagnóstico</h3><p>Una reunión para ver tus bancos, tu sistema de gestión, tu deuda y cómo armás hoy el flujo de caja.</p></li>
+      <li><h3>Conectamos tus datos</h3><p>Extractos bancarios, reportes de Tango u otro sistema, planes de ARCA, préstamos y cauciones, tal como los exportás.</p></li>
+      <li><h3>Armamos y conciliamos</h3><p>Cada cifra tiene que cerrar al peso con tus extractos antes de darla por buena.</p></li>
+      <li><h3>Funciona solo</h3><p>Se actualiza cada día hábil. Vos revisás, aprobás y publicás para tus socios.</p></li>
+    </ol>
+    <div class="need">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>
+      <p><strong>Lo único que necesitamos de tu equipo:</strong> que deje cada día sus extractos y reportes en una carpeta compartida, como los exporta hoy. FINETIA los lee, los procesa y los archiva por fecha.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="seguridad" aria-labelledby="t-confianza">
+  <div class="wrap">
+    <h2 id="t-confianza">Los números cierran al peso, o no se publican</h2>
+    <p class="lead">Información financiera de tu empresa, tratada como corresponde.</p>
+    <div class="trust">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2"/></svg><h3>La IA no calcula</h3><p>El sistema hace las cuentas y los controles. La IA solo redacta, y cada cifra que cita se compara con el informe.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg><h3>Nada sale sin tu aprobación</h3><p>El informe del día queda como borrador. Tus socios ven solo lo que vos revisaste y publicaste.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><path d="M9 4v16"/></svg><h3>Todas las pantallas dicen lo mismo</h3><p>Si dos pantallas muestran números distintos, la diferencia se explica en pesos exactos, a la vista.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/><path d="M17 11v4M15 13h4"/></svg><h3>Cada uno ve lo suyo</h3><p>Vos todo, tus socios el informe publicado y tu equipo de cobranzas solo su panel. Lo controla el servidor, no la pantalla.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg><h3>Tu propia instalación</h3><p>Cada empresa cliente tiene su servidor y su base de datos, separados de los de cualquier otra.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><h3>Accesos cuidados y respaldo diario</h3><p>Usuario y contraseña por persona, bloqueo ante intentos repetidos y una copia de la base en cada actualización.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="equipo" aria-labelledby="t-equipo">
+  <div class="wrap team">
+    <div>
+      <h2 id="t-equipo">Un equipo de finanzas, no de sistemas</h2>
+      <p class="lead">FINETIA lo arman profesionales de finanzas con muchísima experiencia en empresas industriales, constructoras y de infraestructura. Conocemos el día a día de una gerencia financiera porque lo vivimos.</p>
+      <p class="lang">Por eso hablamos tu idioma: <b>descubierto, cauciones, echeqs, planes de ARCA, certificados de obra, aguinaldo.</b> Y por eso cada número tiene que cerrar antes de mostrarse.</p>
+    </div>
+    <article class="card">
+      <div class="mono" aria-hidden="true">NI</div>
+      <div><p class="nm">Nicolás Ezequiel Illes</p><p class="rl">Fundador de FINETIA</p></div>
+      <dl>
+        <div><dt>Hoy</dt><dd>Gerente de Administración y Finanzas de un grupo industrial.</dd></div>
+        <div><dt>Antes</dt><dd>Finanzas en grandes proyectos de construcción e infraestructura, en Argentina y en Bolivia.</dd></div>
+        <div><dt>Formación</dt><dd>Contador Público (UCA), MBA (UADE), Especialización en Finanzas Corporativas (George Washington University) y Maestría en Finanzas en curso (UCEMA).</dd></div>
+        <div><dt>Contacto</dt><dd><a href="mailto:nilles@finetia.com.ar">nilles@finetia.com.ar</a></dd></div>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<section class="band dark" id="contacto" aria-labelledby="t-contacto">
+  <div class="wrap join">
+    <div>
+      <h2 id="t-contacto">Agendá un diagnóstico para tu empresa</h2>
+      <p class="lead">Trabajamos con pocas empresas a la vez, para armar cada tablero con el detalle que necesita. Contanos de tu empresa y coordinamos una primera reunión.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Revisamos cómo armás hoy tu flujo de caja y tu deuda</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Te mostramos FINETIA funcionando con datos de ejemplo</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Te decimos qué módulos armaríamos primero y en cuánto tiempo</li>
+      </ul>
+    </div>
+
+    <form id="frm" novalidate>
+      <div class="row2">
+        <div class="f"><label for="f-nombre">Nombre y apellido</label><input id="f-nombre" name="nombre" autocomplete="name" required></div>
+        <div class="f"><label for="f-empresa">Empresa</label><input id="f-empresa" name="empresa" autocomplete="organization" required></div>
+      </div>
+      <div class="row2">
+        <div class="f"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="f"><label for="f-tel">Teléfono <small>(opcional)</small></label><input id="f-tel" name="tel" type="tel" autocomplete="tel"></div>
+      </div>
+      <div class="row2">
+        <div class="f"><label for="f-sist">Sistema de gestión</label>
+          <select id="f-sist" name="sistema"><option>Tango</option><option>Bejerman</option><option>SAP</option><option>Otro</option><option>Ninguno, todo en Excel</option></select></div>
+        <div class="f"><label for="f-bancos">Cuentas bancarias</label>
+          <select id="f-bancos" name="bancos"><option>1 o 2</option><option>3 a 5</option><option>Más de 5</option></select></div>
+      </div>
+      <div class="f"><label for="f-msg">¿Qué te gustaría resolver primero? <small>(opcional)</small></label><textarea id="f-msg" name="mensaje"></textarea></div>
+      <p class="err" id="err" aria-live="polite"></p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center">
+        <button class="btn gold" type="submit">Preparar mi pedido</button>
+        <span class="micro">Te respondemos por mail para coordinar la reunión.</span>
+      </div>
+      <div id="done" role="status">
+        <p><strong>Tu pedido está listo.</strong> Abrilo en tu correo y envialo, o copialo y mandalo a <strong>contacto@finetia.com.ar</strong>.</p>
+        <p id="preview" style="white-space:pre-line;color:var(--mut);font-size:15px"></p>
+        <div class="acts"><a class="btn" id="mailto" href="mailto:contacto@finetia.com.ar">Abrir en mi correo</a><button class="btn line" type="button" id="copy">Copiar mensaje</button></div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="band sand" id="preguntas" aria-labelledby="t-faq">
+  <div class="wrap">
+    <h2 id="t-faq">Preguntas frecuentes</h2>
+    <div class="faq">
+      <div>
+        <details><summary>¿Tengo que cambiar de sistema de gestión?</summary><p>No. Trabajamos con lo que ya exportás: extractos bancarios en Excel, reportes de Tango u otro sistema, planes de ARCA y boletos de caución.</p></details>
+        <details><summary>¿Y si mis datos están desordenados?</summary><p>Por eso lo armamos desde cero. Ordenar y conciliar los datos es parte de nuestro trabajo, no algo que tengas que hacer antes.</p></details>
+        <details><summary>¿Quién ve la información de mi empresa?</summary><p>Cada persona entra con su propio usuario y ve solo lo que le corresponde: vos todo, tus socios el informe que publicaste y tu equipo de cobranzas su panel.</p></details>
+        <details><summary>¿Mis datos se mezclan con los de otras empresas?</summary><p>No. Cada empresa cliente tiene su propia instalación, con su servidor y su base de datos.</p></details>
+      </div>
+      <div>
+        <details><summary>¿La IA puede equivocarse con los números?</summary><p>La IA no calcula ni carga datos. El sistema hace las cuentas y los controles; la IA redacta la lectura, cada cifra que cita se verifica y vos la aprobás antes de publicarla.</p></details>
+        <details><summary>¿Sirve si tengo varias empresas?</summary><p>Sí. Cada empresa tiene su vista y el tablero las consolida, sin contar dos veces lo que facturan entre ellas.</p></details>
+        <details><summary>¿Puedo empezar con un solo módulo?</summary><p>Sí. Lo habitual es empezar por el flujo de caja y la deuda, y sumar cobranzas, ventas y el portal de socios después.</p></details>
+        <details><summary>¿Cuánto tarda el armado?</summary><p>Depende de cuántos bancos, empresas y sistemas tengas. Te lo decimos al terminar el diagnóstico.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band hero dark" style="padding-top:clamp(52px,7vw,104px)" aria-labelledby="t-final">
+  <div class="wrap final">
+    <h2 id="t-final">Tu próximo flujo de caja no tiene que salir de una planilla.</h2>
+    <a class="btn gold" href="#contacto">Agendar un diagnóstico</a>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:36px">
+  <div class="wrap">
+    <span class="mark">FINETIA</span>
+    <span>Controller Virtual para PyMEs, desde Buenos Aires</span>
+    <a href="mailto:contacto@finetia.com.ar">contacto@finetia.com.ar</a>
+    <a href="https://app.finetia.com.ar">Ingresar a la app</a>
+  </div>
+</footer>
+
+<script>
+{
+  const $=id=>document.getElementById(id);
+  const nf=new Intl.NumberFormat('es-AR',{maximumFractionDigits:0});
+  const nf1=new Intl.NumberFormat('es-AR',{minimumFractionDigits:1,maximumFractionDigits:1});
+  const money=v=>(v<0?'−':'')+'$ '+nf.format(Math.abs(Math.round(v)))+' M';
+
+  /* Flujo de caja de ejemplo */
+  const C=[150,138,162,145,170,155,140,165,175,160,180,170,185];
+  const P=[210,180,175,190,230,200,195,195,160,150,155,165,150];
+  const START=120, LIM=-300, LO=-560, HI=160;
+  const base=new Date(2026,10,30);
+  const dd=i=>{const d=new Date(base);d.setDate(d.getDate()+7*i);return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');};
+  const serie=k=>{let s=START;return C.map((c,i)=>s=s+c*k-P[i]);};
+  const s=$('chart'), rng=$('rng');
+  let first=true;
+  const draw=()=>{
+    const W=s.clientWidth,H=s.clientHeight;
+    if(!W||!H)return;
+    const v=serie(+rng.value/100), narrow=W<520;
+    const m={l:narrow?40:52,r:8,t:12,b:26}, ih=H-m.t-m.b, bw=(W-m.l-m.r)/13;
+    const y=x=>m.t+(HI-x)/(HI-LO)*ih;
+    let imin=0;v.forEach((x,i)=>{if(x<v[imin])imin=i;});
+    let g='';
+    for(let t=-500;t<=100;t+=100){
+      g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(t)}" y2="${y(t)}" stroke="${t===0?'#5B7A70':'#2B4A41'}"/>`;
+      g+=`<text x="${m.l-8}" y="${y(t)+4}" text-anchor="end" font-size="12" fill="#B3AA92">${t<0?'−'+(-t):t}</text>`;
+    }
+    g+='<g>';
+    v.forEach((x,i)=>{
+      const x0=m.l+i*bw+bw*.17, w=bw*.66, y0=y(0), y1=y(x);
+      const fill=x>=0?'#5DAE9D':(x<LIM?'#E8705F':'#B9AE93');
+      const st=i===imin?' stroke="#DDA84E" stroke-width="2.5"':'';
+      const org=x>=0?'bottom':'top';
+      g+=`<rect x="${x0}" y="${Math.min(y0,y1)}" width="${w}" height="${Math.max(1,Math.abs(y1-y0))}" rx="2" fill="${fill}"${st} style="transform-origin:${org};animation-delay:${i*40}ms"/>`;
+    });
+    g+='</g>';
+    v.forEach((x,i)=>{if(!narrow||i%2===0){const x0=m.l+i*bw+bw/2;g+=`<text x="${x0}" y="${H-8}" text-anchor="middle" font-size="12" fill="#B3AA92">S${i+1}</text>`;}});
+    const yl=y(LIM);
+    g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${yl}" y2="${yl}" stroke="#E8705F" stroke-width="1.5" stroke-dasharray="6 5"/>`;
+    g+=`<text x="${m.l+6}" y="${yl-8}" font-size="13" fill="#E8705F" style="paint-order:stroke;stroke:#16302A;stroke-width:4px">Límite de los acuerdos (−300)</text>`;
+    s.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true" font-family="IBM Plex Sans, sans-serif" class="${first?'grow':''}">${g}</svg>`;
+    first=false;
+  };
+  const update=()=>{
+    const v=serie(+rng.value/100);
+    let imin=0;v.forEach((x,i)=>{if(x<v[imin])imin=i;});
+    const low=v[imin], margin=low-LIM, fi=v.findIndex(x=>x<LIM);
+    $('rngv').textContent=rng.value+' %';
+    $('k0').textContent=money(START);
+    $('k1').textContent=money(low);
+    $('k1s').textContent='semana '+(imin+1)+', del '+dd(imin);
+    $('k2').textContent=money(margin);
+    $('k2').className='v'+(margin<0?' neg':'');
+    $('k3').textContent=money(C.reduce((a,b)=>a+b,0)*rng.value/100);
+    $('say').textContent=margin>=0
+      ?`Cobrando el ${rng.value} % de lo previsto, el punto más bajo llega en la semana ${imin+1} (del ${dd(imin)}) y quedan ${money(margin)} de margen sobre los acuerdos.`
+      :`Cobrando el ${rng.value} % de lo previsto, en la semana ${fi+1} (del ${dd(fi)}) te pasás del acuerdo. En el punto más bajo faltan ${money(-margin)}.`;
+    draw();
+  };
+  rng.addEventListener('input',update);
+  const ro=new ResizeObserver(()=>draw());
+  ro.observe(s);
+  update();
+
+  /* Deuda de ejemplo */
+  const D=[['Cauciones',320,'TNA 22 %','#DDA84E'],['Proveedores',314,'sin tasa','#B9AE93'],['Préstamos bancarios',264,'TNA 29 %','#5DAE9D'],['Planes de ARCA',186,'TNA 33 %','#8FC9BC'],['Cheques descontados',100,'TNA 23 %','#7E9E95']];
+  const tot=D.reduce((a,d)=>a+d[1],0);
+  $('dbar').innerHTML=D.map(d=>`<span style="width:${d[1]/tot*100}%;background:${d[3]}"></span>`).join('');
+  $('drows').innerHTML=D.map(d=>`<div><i style="background:${d[3]}"></i><span>${d[0]}</span><span class="n">${money(d[1])}</span><span class="t">${d[2]}</span></div>`).join('')
+    +`<div style="border-bottom:0"><i></i><strong>Total</strong><strong class="n">${money(tot)}</strong><span class="t">${nf1.format(100)} %</span></div>`;
+
+  /* Cobranzas de ejemplo */
+  const I=[['Obras del Litoral S.A.','FC A-0012-0451',84.2,'04/12','Confirmada','p-ok'],['Metalúrgica Andina','FC A-0012-0447',37.9,'09/12','En gestión','p-mid'],['Distribuidora Pampa','FC A-0012-0455',18.6,'02/12','Confirmada','p-ok'],['Vial Patagonia','FC A-0012-0439',121.5,'Sin fecha','En disputa','p-bad']];
+  $('invs').innerHTML=I.map(r=>`<tr><td>${r[0]}<small>${r[1]}</small></td><td class="n">$ ${nf1.format(r[2])} M</td><td class="hide">${r[3]}</td><td><span class="pill ${r[5]}">${r[4]}</span></td></tr>`).join('');
+
+  /* Portal de socios: barras del flujo */
+  const v1=serie(1), mx=Math.max(...v1.map(Math.abs));
+  $('spark').innerHTML=v1.map(x=>`<span style="height:${Math.max(4,Math.abs(x)/mx*30)}px;background:${x>=0?'#2B6C5F':'#C9BC98'};transform:translateY(${x>=0?-Math.abs(x)/mx*15:Math.abs(x)/mx*15}px)"></span>`).join('');
+
+  /* Controller: aprobar */
+  let ok=false;
+  $('aiBtn').addEventListener('click',()=>{
+    ok=!ok;
+    $('aiBtn').textContent=ok?'Volver a borrador':'Aprobar y publicar';
+    $('aiBtn').className=ok?'btn ghost':'btn gold';
+    $('aiMsg').textContent=ok?'Aprobada y publicada: tus socios ya la ven.':'Borrador: tus socios todavía no lo ven.';
+  });
+
+  /* Formulario */
+  const frm=$('frm');
+  let texto='';
+  frm.addEventListener('submit',e=>{
+    e.preventDefault();
+    const d=Object.fromEntries(new FormData(frm));
+    const faltan=[];
+    if(!d.nombre.trim())faltan.push('tu nombre');
+    if(!d.empresa.trim())faltan.push('la empresa');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim()))faltan.push('un email válido');
+    if(faltan.length){$('err').textContent='Completá '+faltan.join(', ')+'.';return;}
+    $('err').textContent='';
+    texto=`Hola, quiero agendar un diagnóstico de FINETIA.\n\nNombre: ${d.nombre}\nEmpresa: ${d.empresa}\nEmail: ${d.email}\nTeléfono: ${d.tel||'—'}\nSistema de gestión: ${d.sistema}\nCuentas bancarias: ${d.bancos}\n\n${d.mensaje||''}`.trim();
+    $('preview').textContent=texto;
+    $('mailto').href='mailto:contacto@finetia.com.ar?subject='+encodeURIComponent('Diagnóstico FINETIA · '+d.empresa)+'&body='+encodeURIComponent(texto);
+    $('done').style.display='block';
+    $('done').scrollIntoView({block:'nearest'});
+  });
+  $('copy').addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(texto);$('copy').textContent='Copiado';}
+    catch(_){$('copy').textContent='No se pudo copiar: seleccioná el texto';}
+  });
+}
+</script>
+</body>
+</html>
