@@ -184,6 +184,20 @@ input[type=range]{width:100%;height:44px;accent-color:var(--gold);background:tra
 .vrow .bars{display:grid;gap:4px}
 .vrow .bars span{display:block;height:12px;border-radius:3px}
 .vrow .pc{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.ff{display:grid;gap:14px}
+.ffr .lb{display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.ffr .lb span:last-child{color:var(--dmut);white-space:nowrap;font-variant-numeric:tabular-nums}
+.trk{position:relative;height:20px;background:#0B1916;border-radius:5px;margin-top:6px}
+.trk .z{position:absolute;top:0;bottom:0;background:#DDA84E24}
+.trk .bar{position:absolute;top:3px;bottom:3px;border-radius:3px}
+.trk .pt{position:absolute;top:50%;width:13px;height:13px;border-radius:50%;background:#F2ECDA;border:2px solid #10221E;transform:translate(-50%,-50%)}
+.axis{position:relative;height:18px;font-size:12px;color:var(--dmut);margin-top:2px}
+.axis span{position:absolute;transform:translateX(-50%)}
+.axis span:first-child{transform:none}
+.axis span:last-child{transform:translateX(-100%)}
+.ffnote{margin-top:12px;font-size:14px;color:var(--dmut)}
+.ffnote b{color:var(--gold);white-space:nowrap}
+.sens td.c{background:#DDA84E2E;color:var(--gold);font-weight:600;border-radius:4px}
 .stage{display:grid;place-items:center;background:var(--deep2);border:1px solid var(--dline);border-radius:16px;padding:clamp(24px,4vw,44px) 16px;background-image:var(--ledger)}
 .phone{width:min(310px,100%);border:11px solid #08130F;border-radius:38px;background:#F7F2E7;color:#17241E;overflow:hidden}
 .ph{padding:18px 16px 10px;border-bottom:1px solid #E1D8C0}
@@ -304,7 +318,7 @@ footer .small{grid-column:1/-1;padding-top:20px;border-top:1px solid #2B4A41;dis
       <div class="top2">
         <h1>Armamos el tablero financiero de tu PyME desde cero.</h1>
         <div class="side">
-          <p>Para CFOs, gerentes de finanzas y dueños de PyMEs. Flujo de caja de 13 semanas, deuda, cobranzas y un Controller Virtual que revisa los números cada día, con tus extractos y tu sistema de siempre.</p>
+          <p>Para CFOs, gerentes de finanzas y dueños de PyMEs. Flujo de caja de 13 semanas, deuda, cobranzas, la valuación de tu empresa y un Controller Virtual que revisa los números cada día, con tus extractos y tu sistema de siempre.</p>
           <div class="ctas">
             <a class="btn gold" href="#contacto">Agendar un diagnóstico</a>
             <a class="btn ghost" href="#producto">Ver el producto</a>
@@ -375,6 +389,7 @@ footer .small{grid-column:1/-1;padding-top:20px;border-top:1px solid #2B4A41;dis
           <tr><td>Descubierto</td><td data-l="Hoy">Te enterás de que te pasaste cuando llama el banco.</td><td data-l="Con FINETIA">Sabés con semanas de anticipación en cuál vas a quedar corto.</td></tr>
           <tr><td>Deuda</td><td data-l="Hoy">Cada instrumento en un archivo distinto.</td><td data-l="Con FINETIA">Cauciones, cheques descontados, préstamos, planes de ARCA y proveedores juntos, con su costo.</td></tr>
           <tr><td>Cobranzas</td><td data-l="Hoy">Las promesas de pago quedan en un mail.</td><td data-l="Con FINETIA">Tu equipo carga la fecha comprometida y el flujo cambia en el momento.</td></tr>
+          <tr><td>Valuación</td><td data-l="Hoy">Un modelo de Excel que se arma una vez y queda viejo.</td><td data-l="Con FINETIA">El valor de tu empresa se recalcula con tus números reales, por tres métodos.</td></tr>
           <tr><td>Socios</td><td data-l="Hoy">Cada uno tiene una versión distinta de los números.</td><td data-l="Con FINETIA">Entran a su portal y ven el último informe que vos aprobaste.</td></tr>
         </tbody>
       </table>
@@ -385,7 +400,7 @@ footer .small{grid-column:1/-1;padding-top:20px;border-top:1px solid #2B4A41;dis
     <div class="wrap">
       <h2 id="t-explora">Conocé FINETIA por dentro</h2>
       <div class="explore">
-        <a href="#producto"><b>Seis módulos que se concilian entre sí</b><span>Flujo de caja, deuda, cobranzas, ventas, portal de socios y Controller Virtual, cada uno con su pantalla.</span><em>Ver el producto</em></a>
+        <a href="#producto"><b>Siete módulos que se concilian entre sí</b><span>Flujo de caja, deuda, cobranzas, ventas, valuación, portal de socios y Controller Virtual, cada uno con su pantalla.</span><em>Ver el producto</em></a>
         <a href="#como-trabajamos"><b>Del diagnóstico al tablero funcionando</b><span>Cuatro pasos, con lo que ya exportás hoy y sin cambiar de sistema.</span><em>Ver cómo trabajamos</em></a>
         <a href="#seguridad"><b>Los números cierran al peso</b><span>El recorrido de cada cifra, desde tu extracto hasta la pantalla de tus socios.</span><em>Ver seguridad</em></a>
       </div>
@@ -405,6 +420,7 @@ footer .small{grid-column:1/-1;padding-top:20px;border-top:1px solid #2B4A41;dis
         <button role="tab" id="mt-deuda" aria-controls="mp-deuda" data-m="deuda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg>Deuda</button>
         <button role="tab" id="mt-cobranzas" aria-controls="mp-cobranzas" data-m="cobranzas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6"/></svg>Cobranzas</button>
         <button role="tab" id="mt-ventas" aria-controls="mp-ventas" data-m="ventas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 5-5 4 3 7-8"/><path d="M15 7h5v5"/></svg>Ventas</button>
+        <button role="tab" id="mt-valuacion" aria-controls="mp-valuacion" data-m="valuacion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14"/><path d="m5 7-3 6a3 3 0 0 0 6 0L5 7ZM19 7l-3 6a3 3 0 0 0 6 0l-3-6Z"/></svg>Valuación</button>
         <button role="tab" id="mt-socios" aria-controls="mp-socios" data-m="socios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/><path d="M16 5.2a3 3 0 0 1 0 5.6M17.5 14.8c1.5.6 2.6 1.9 3 4.2"/></svg>Portal de socios</button>
         <button role="tab" id="mt-controller" aria-controls="mp-controller" data-m="controller"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>Controller Virtual</button>
       </div>
@@ -488,6 +504,26 @@ footer .small{grid-column:1/-1;padding-top:20px;border-top:1px solid #2B4A41;dis
           </div>
         </div>
 
+        <div class="feat" role="tabpanel" id="mp-valuacion" aria-labelledby="mt-valuacion" hidden>
+          <div class="txt">
+            <h2>Valuación y análisis fundamental</h2>
+            <p>Cuánto vale tu empresa, con tres métodos que se comparan entre sí: flujo de fondos descontado, múltiplo de EBITDA y valor libro. Sale de tus estados contables, tu P&amp;L y tu costo de capital, no de un modelo armado a mano.</p>
+            <ul>
+              <li><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Proyección a 10 años con CAPEX y capital de trabajo, desde tus balances históricos</li>
+              <li><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Costo de capital con CAPM y un WACC que cambia año a año con tu endeudamiento</li>
+              <li><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Cambiás un supuesto y ves cuánto mueve el valor; la IA redacta la comparación, no inventa números</li>
+              <li><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Evaluás una deuda nueva: tu situación de hoy contra la que tendrías</li>
+            </ul>
+          </div>
+          <div class="vis">
+            <div class="vhead"><h4>Rango de valuación del patrimonio</h4><span class="sub">en millones de dólares</span></div>
+            <div class="ff" id="ff" role="img" aria-label="Rango de valuación por método: DCF de 9,8 a 13,6, múltiplo de EBITDA de 8,6 a 11,6 y valor libro 7,2 millones de dólares"></div>
+            <p class="ffnote">Zona donde coinciden el DCF y el múltiplo: <b>USD 9,8 a 11,6 M</b></p>
+            <div class="vhead" style="margin-top:22px;margin-bottom:10px"><h4>Sensibilidad del DCF</h4><span class="sub">WACC contra crecimiento a perpetuidad</span></div>
+            <div style="overflow-x:auto"><table class="wk sens" id="sens"></table></div>
+          </div>
+        </div>
+
         <div class="feat" role="tabpanel" id="mp-socios" aria-labelledby="mt-socios" hidden>
           <div class="txt">
             <h2>Un portal para tus socios</h2>
@@ -550,7 +586,7 @@ footer .small{grid-column:1/-1;padding-top:20px;border-top:1px solid #2B4A41;dis
     <div class="wrap more">
       <h2 id="t-mas" style="font-size:clamp(26px,2.6vw,32px)">Y también, según lo que necesite tu empresa</h2>
       <div class="chips">
-        <span>Obras, órdenes de compra y certificados</span><span>Garantías de los acuerdos bancarios</span><span>Echeqs emitidos y descontados</span><span>Sueldos y aguinaldo en su fecha</span><span>Dólar CCL automático</span><span>Varias empresas consolidadas</span><span>Informe del Controller en PDF</span>
+        <span>Obras, órdenes de compra y certificados</span><span>Garantías de los acuerdos bancarios</span><span>Echeqs emitidos y descontados</span><span>Sueldos y aguinaldo en su fecha</span><span>Dólar CCL automático</span><span>Varias empresas consolidadas</span><span>Informe del Controller en PDF</span><span>Carga de balances con IA</span><span>P&amp;L por proyecto u obra</span>
       </div>
     </div>
   </section>
@@ -654,7 +690,7 @@ footer .small{grid-column:1/-1;padding-top:20px;border-top:1px solid #2B4A41;dis
     <div class="wrap">
       <h2 id="t-idioma">Hablamos tu idioma</h2>
       <p class="lead">Las cosas que ocupan la semana de una gerencia financiera argentina, entendidas de entrada.</p>
-      <div class="words"><span>descubierto</span><span>cauciones</span><span>echeqs</span><span>planes de ARCA</span><span>certificados de obra</span><span>aguinaldo</span><span>dólar CCL</span><span>retenciones</span><span>acuerdos bancarios</span></div>
+      <div class="words"><span>descubierto</span><span>cauciones</span><span>echeqs</span><span>planes de ARCA</span><span>certificados de obra</span><span>aguinaldo</span><span>dólar CCL</span><span>retenciones</span><span>acuerdos bancarios</span><span>EBITDA</span><span>WACC</span></div>
     </div>
   </section>
 </main>
@@ -749,7 +785,7 @@ footer .small{grid-column:1/-1;padding-top:20px;border-top:1px solid #2B4A41;dis
   const money=v=>(v<0?'−':'')+'$ '+nf.format(Math.abs(Math.round(v)))+' M';
 
   const VIEWS=['inicio','producto','como-trabajamos','seguridad','nosotros','contacto'];
-  const MODS=['flujo','deuda','cobranzas','ventas','socios','controller'];
+  const MODS=['flujo','deuda','cobranzas','ventas','valuacion','socios','controller'];
   const TITLES={inicio:'FINETIA Controller Virtual',producto:'FINETIA · Producto','como-trabajamos':'FINETIA · Cómo trabajamos',seguridad:'FINETIA · Seguridad',nosotros:'FINETIA · Nosotros',contacto:'FINETIA · Contacto'};
   const tabs=$('tabs'), ind=$('ind'), mt=$('mtabs');
 
@@ -872,6 +908,14 @@ footer .small{grid-column:1/-1;padding-top:20px;border-top:1px solid #2B4A41;dis
   const V=[['Jul',420,437],['Ago',450,410],['Sep',470,404],['Oct',480,538]];
   const vmax=Math.max(...V.flatMap(r=>[r[1],r[2]]));
   $('vrows').innerHTML=V.map(r=>{const pc=Math.round(r[2]/r[1]*100);return `<div class="vrow"><span class="m">${r[0]}</span><div class="bars"><span style="width:${r[1]/vmax*100}%;background:#5B7A70"></span><span style="width:${r[2]/vmax*100}%;background:#DDA84E"></span></div><span class="pc${pc<90?' neg':''}">${pc} %</span></div>`;}).join('');
+
+  const FF=[['Flujo descontado (DCF)',9.8,13.6,11.4,'#DDA84E'],['Múltiplo de EBITDA, 5,0x a 6,5x',8.6,11.6,10.1,'#5DAE9D'],['Valor libro',7.2,7.2,7.2,'#B9AE93']];
+  const fmin=6,fmax=15,fp=x=>(x-fmin)/(fmax-fmin)*100,z0=fp(9.8),z1=fp(11.6);
+  $('ff').innerHTML=FF.map(r=>`<div class="ffr"><div class="lb"><span>${r[0]}</span><span>${r[1]===r[2]?nf1.format(r[1]):nf1.format(r[1])+' a '+nf1.format(r[2])}</span></div><div class="trk"><span class="z" style="left:${z0}%;width:${z1-z0}%"></span>${r[1]===r[2]?'':`<span class="bar" style="left:${fp(r[1])}%;width:${fp(r[2])-fp(r[1])}%;background:${r[4]}"></span>`}<span class="pt" style="left:${fp(r[3])}%"></span></div></div>`).join('')
+    +`<div class="axis" aria-hidden="true">${[6,9,12,15].map(t=>`<span style="left:${fp(t)}%">${t}</span>`).join('')}</div>`;
+  const SG=[1.5,2.0,2.5], SW=[[15.8,[12.4,12.9,13.6]],[16.8,[10.9,11.4,11.9]],[17.8,[9.8,10.2,10.6]]];
+  $('sens').innerHTML='<thead><tr><th>WACC</th>'+SG.map(g=>`<th>g ${nf1.format(g)} %</th>`).join('')+'</tr></thead><tbody>'
+    +SW.map(([w,vals],i)=>`<tr><td>${nf1.format(w)} %</td>${vals.map((x,j)=>`<td class="${i===1&&j===1?'c':''}">${nf1.format(x)}</td>`).join('')}</tr>`).join('')+'</tbody>';
 
   const v1=serie(1), mx=Math.max(...v1.map(Math.abs));
   $('spark').innerHTML=v1.map(x=>{const h=Math.max(4,Math.abs(x)/mx*30);return `<span style="height:${h}px;background:${x>=0?'#2B6C5F':'#C9BC98'};transform:translateY(${x>=0?-h/2:h/2}px)"></span>`;}).join('');
