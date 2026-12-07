@@ -978,8 +978,10 @@ footer .small{grid-column:1/-1;padding-top:20px;border-top:1px solid #2B4A41;dis
     });
   };
   let current='';
-  const route=()=>{
-    let h=decodeURIComponent(location.hash.slice(1))||'inicio', mod=null;
+  const leerHash=()=>{try{return decodeURIComponent(location.hash.slice(1));}catch(_){return '';}};
+  const esDestino=d=>VIEWS.includes(d)||(d.startsWith('producto-')&&MODS.includes(d.slice(9)));
+  const route=d=>{
+    let h=(d===undefined?leerHash():d)||'inicio', mod=null;
     if(h.startsWith('producto-')){mod=h.slice(9);h='producto';}
     if(!VIEWS.includes(h))h='inicio';
     if(h!==current){
@@ -1303,10 +1305,30 @@ footer .small{grid-column:1/-1;padding-top:20px;border-top:1px solid #2B4A41;dis
   try{pref=localStorage.getItem('finetia-lang');}catch(_){}
   if(!pref)pref=(navigator.language||'es').toLowerCase().startsWith('es')?'es':'en';
 
-  window.addEventListener('hashchange',route);
+  /* La dirección queda siempre como finetia.com.ar, sin #pestaña. Cada cambio de pestaña igual se
+     guarda en el historial (Atrás vuelve a la anterior), y un enlace con #pestaña que llega de afuera
+     o se abre en otra pestaña del navegador sigue funcionando: se muestra esa pestaña y se limpia la dirección. */
+  let destino='';
+  const ir=(d,nueva)=>{
+    const otra=d!==destino;
+    destino=d;
+    route(d);
+    try{history[nueva&&otra?'pushState':'replaceState']({v:d},'',location.pathname+location.search);}catch(_){}
+  };
+  document.addEventListener('click',e=>{
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    const a=e.target.closest('a[href^="#"]');
+    if(!a)return;
+    const d=a.getAttribute('href').slice(1);
+    if(!esDestino(d))return;
+    e.preventDefault();
+    ir(d,true);
+  });
+  window.addEventListener('popstate',e=>{destino=(e.state&&e.state.v)||'inicio';route(destino);});
+  window.addEventListener('hashchange',()=>{const d=leerHash();ir(esDestino(d)?d:'inicio',false);});
   const ro2=new ResizeObserver(()=>moveInd());
   ro2.observe(tabs);
-  route();
+  ir(esDestino(leerHash())?leerHash():'inicio',false);
   setLang(pref,false);
 }
 </script>
