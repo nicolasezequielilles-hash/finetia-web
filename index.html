@@ -8,6 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310221E'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='40' fill='%23DDA84E'%3EF%3C/text%3E%3C/svg%3E">
 <meta name="theme-color" content="#10221E">
 <meta property="og:type" content="website">
+<link rel="canonical" href="https://finetia.com.ar/">
 <meta property="og:url" content="https://finetia.com.ar/">
 <meta property="og:title" content="FINETIA · Armamos el dashboard financiero de tu PyME desde cero">
 <meta property="og:description" content="Business intelligence financiero para PyMEs: cash flow, deuda, cobranzas y P&amp;L al día, con un Controller Virtual que revisa los números todos los días.">
@@ -16,6 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="es_AR">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"FINETIA","url":"https://finetia.com.ar/","logo":"https://finetia.com.ar/og.png","description":"Business intelligence financiero para PyMEs: cash flow, deuda, cobranzas y P&L al día, con un Controller Virtual.","email":"contacto@finetia.com.ar"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -1171,23 +1173,32 @@ footer .small{grid-column:1/-1;padding-top:20px;border-top:1px solid #2B4A41;dis
      q:['Quiero que me contacten','I want to be contacted'],
      es:'¡Genial! Dejame tus datos y alguien del equipo te escribe para coordinar. También podés escribir a contacto@finetia.com.ar.',
      en:'Great! Leave your details and someone from the team will get in touch. You can also email contacto@finetia.com.ar.'},
-    {id:'precio',k:['precio','cuesta','costo','cuanto sale','cuanto vale el','tarifa','abono','suscrip','cotiz','presupuesto','price','cost','how much','pricing','fee','plan '],datos:true,
+    {id:'precio',k:['precio','cuesta','costo','cuanto sale','cuanto vale el','tarifa','abono','suscrip','cotiz','presupuesto','price','cost','how much','pricing','fee','planes y precios','que planes'],datos:true,
      q:['¿Cuánto cuesta?','How much does it cost?'],
      es:'Los precios los conversamos en el diagnóstico, que es sin costo, porque dependen de cuántas empresas y sistemas haya que conectar. ¿Me dejás tus datos y el equipo te escribe?',
      en:'We discuss pricing in the assessment, which is free, because it depends on how many companies and systems need to be connected. Want to leave your details so the team can reach out?'},
-    {id:'que_es',k:['que es','finetia','que hacen','que hace','para que sirve','de que se trata','que ofrecen','what is','what does','what do you'],
+    {id:'que_es',k:['que es','finetia','que hacen','que hace','para que sirve','de que se trata','que ofrecen','what is','what does','what do you'],p:0.4,
      q:['¿Qué es FINETIA?','What is FINETIA?'],
      es:'FINETIA arma el dashboard financiero de tu PyME desde cero y lo deja funcionando solo: cash flow de 13 semanas, deuda, cobranzas, P&L y valuación, al día, con un Controller Virtual que revisa tus números todos los días.',
      en:'FINETIA builds your company’s financial dashboard from scratch and leaves it running on its own: a 13-week cash flow, debt, collections, P&L and valuation, kept up to date, with a Virtual Controller that reviews your numbers every day.'},
-    {id:'sistemas',k:['sistema','tango','erp','excel','planilla','bejerman','sap','integra','conect','extracto','drive','exporta','cambiar de','system','integrat','spreadsheet','software'],
+    {id:'contador',k:['contador','contadora','contabilidad','contable','estudio contable','accountant','accounting','bookkeep'],
+     es:'No reemplaza a tu contador ni lleva la contabilidad. FINETIA es información de gestión: toma lo que ya sale de tu sistema, tus bancos y ARCA, y te muestra la caja, la deuda y los resultados al día, para decidir antes del cierre contable.',
+     en:'It doesn’t replace your accountant or do your bookkeeping. FINETIA is management information: it takes what already comes out of your system, your banks and the tax agency, and shows you cash, debt and results up to date, so you can decide before the books close.'},
+    {id:'demo',k:['demo','demostracion','prueba gratis','probar','probarlo','verlo funcionando','trial','try it','see it working'],datos:true,
+     es:'La demo la recorremos juntos en el diagnóstico, que es sin costo: un grupo inventado, con cifras ficticias, para que veas cada pantalla. ¿Me dejás tus datos y coordinamos?',
+     en:'We walk through the demo together in the assessment, which is free: a made-up group with fictitious figures, so you can see every screen. Want to leave your details so we can set it up?'},
+    {id:'grupo',k:['sociedades','varias empresas','dos empresas','tres empresas','grupo de empresas','consolid','holding','several companies','group of companies','subsidiar'],
+     es:'Sí. Un grupo ve cada sociedad por separado y el total del grupo en el mismo portal: caja, deuda y cobranzas de cada una y del conjunto.',
+     en:'Yes. A group sees each company on its own and the group total in the same portal: cash, debt and collections for each one and for the whole.'},
+    {id:'sistemas',k:['sistema','tango','erp','excel','planilla','bejerman',' sap ','integra','conect','extracto','drive','exporta','cambiar de','system','integrat','spreadsheet','software'],
      q:['¿Con qué sistemas trabaja?','Which systems does it work with?'],
      es:'Trabajamos con lo que ya exportás, sin cambiar de sistema: extractos bancarios en Excel, reportes de Tango u otro sistema de gestión, ARCA, cauciones, préstamos y tus planillas. Los dejás en una carpeta compartida y FINETIA los lee solo.',
      en:'We work with what you already export, with no change of systems: bank statements in Excel, reports from Tango or another management system, ARCA (the tax agency), repo funding, loans and your own spreadsheets. You drop them in a shared folder and FINETIA reads them on its own.'},
-    {id:'seguridad',k:['segur','privacid','quien ve','acceso','contrasena','respaldo','backup','confidencial','secure','safe','privacy','who can see'],
+    {id:'seguridad',k:['segur','privacid','quien ve','quien puede ver','acceso','contrasena','respaldo','backup','confidencial','proteg','se guardan','guardan los datos','donde estan mis datos','secure','safe','privacy','who can see','my data'],
      q:['¿Es seguro?','Is it secure?'],
      es:'Cada usuario ve solo lo que autorizás, y lo controla el servidor, no la pantalla. Cada empresa tiene su propia base de datos, separada de las demás, con respaldo diario y segundo factor para entrar.',
      en:'Each user sees only what you authorize, and the server enforces it, not the screen. Each company has its own database, kept apart from the others, with daily backups and two-factor login.'},
-    {id:'controller',k:['controller','control',' ia ',' ai ','inteligencia artificial','alerta','whatsapp','artificial','inventa','revisa'],
+    {id:'controller',k:['controller','controles','control automatico',' ia ',' ai ','inteligencia artificial','alerta','whatsapp','artificial','inventa','revisa'],
      q:['¿Qué hace el Controller Virtual?','What does the Virtual Controller do?'],
      es:'El Controller Virtual corre más de 20 controles automáticos en cada actualización y marca lo que no cierra. Una IA redacta la lectura del informe, cada cifra que cita se verifica, y vos la aprobás antes de que la vean tus socios. La IA no calcula ni carga datos.',
      en:'The Virtual Controller runs 20+ automatic checks on every update and flags whatever doesn’t tie out. An AI writes up the report, every figure it cites is verified, and you approve it before your shareholders see it. The AI doesn’t calculate or enter data.'},
@@ -1195,7 +1206,7 @@ footer .small{grid-column:1/-1;padding-top:20px;border-top:1px solid #2B4A41;dis
      q:['¿Cómo se empieza?','How do we get started?'],
      es:'Son cuatro pasos: un diagnóstico sin costo; conectamos tus datos con una carpeta compartida; armamos y conciliamos cada cifra al peso; y queda funcionando solo, actualizado cada día hábil. Lo habitual es empezar por el cash flow y la deuda.',
      en:'Four steps: a free assessment; we connect your data through a shared folder; we build and reconcile every figure to the peso; and it runs on its own, updated every business day. We usually start with the cash flow and debt.'},
-    {id:'arg',k:['argentin','uruguay','chile','paraguay','otro pais','otros paises','country','countries','inflacion','ccl','dolar','arca','afip','impuesto','echeq','caucion','descubierto','inflation','peso'],
+    {id:'arg',k:['argentin','uruguay','chile','paraguay','otro pais','otros paises','country','countries','inflacion','ccl','dolar','arca','afip','impuesto','echeq','cheque','caucion','descubierto','inflation','peso'],
      es:'Está pensado para economías con inflación y dos monedas: mide la deuda y el crecimiento de las ventas contra la inflación esperada y actualiza solo el tipo de cambio. Hoy está conectado con los bancos, ARCA y los instrumentos de Argentina (echeqs, cauciones, dólar CCL). Si tu empresa opera en otro país, escribinos a contacto@finetia.com.ar y vemos tu caso.',
      en:'It’s built for economies with inflation and two currencies: it measures debt and sales growth against expected inflation and updates the exchange rate on its own. Today it is connected to banks, the tax authority (ARCA) and financing instruments in Argentina (e-cheques, repo funding, the CCL dollar rate). If your company operates in another country, write to contacto@finetia.com.ar and we’ll look at your case.'},
     {id:'empresas',k:['rubro','industria','constru','comercio','servicio','pyme','tamano','que empresas','sector','industry','small business','what companies','kind of compan'],
@@ -1207,12 +1218,12 @@ footer .small{grid-column:1/-1;padding-top:20px;border-top:1px solid #2B4A41;dis
     {id:'valuacion',k:['valuacion','cuanto vale mi','valor de la empresa','dcf','valuation','worth'],
      es:'FINETIA calcula cuánto vale tu empresa con tres métodos que se comparan entre sí: flujo de fondos descontado, múltiplo de EBITDA y valor libro, a partir de tus balances y tu P&L.',
      en:'FINETIA estimates what your company is worth with three methods compared side by side: discounted cash flow, EBITDA multiple and book value, from your financial statements and your P&L.'},
-    {id:'modulos',k:['cash flow','flujo','caja','13 semanas','liquidez','deuda','cobranza','ventas','p&l','ebitda','dashboard','tablero','reporte','informe','debt','collections','report'],
-     es:'Ves el cash flow semana por semana contra tus acuerdos con los bancos, toda la deuda con su costo, las cobranzas, las ventas contra el pronóstico y el P&L con EBITDA. Todo conciliado al peso con tus extractos.',
-     en:'You see the cash flow week by week against your bank credit lines, all your debt with its cost, collections, sales against forecast and the P&L with EBITDA. Everything reconciled to the peso with your bank statements.'},
-    {id:'celular',k:['celular','movil','mobile','phone',' app ','aplicacion'],
-     es:'Sí: el portal se usa desde la computadora o el celular, en una dirección propia de tu empresa, como tuempresa.finetia.com.ar.',
-     en:'Yes: the portal works from a computer or a phone, at your company’s own address, like yourcompany.finetia.com.ar.'},
+    {id:'modulos',k:['cash flow','flujo','caja','13 semanas','liquidez','deuda','cobranza','ventas','p&l','ebitda','equilibrio','break-even','breakeven','forecast','pronostico','dashboard','tablero','reporte','informe','debt','collections','report'],
+     es:'Ves el cash flow semana por semana contra tus acuerdos con los bancos, toda la deuda con su costo, las cobranzas, las ventas contra el forecast y el P&L con EBITDA y break-even. Todo conciliado al peso con tus extractos.',
+     en:'You see the cash flow week by week against your bank credit lines, all your debt with its cost, collections, sales against forecast and the P&L with EBITDA and break-even. Everything reconciled to the peso with your bank statements.'},
+    {id:'celular',k:['celular','movil','telefono','iphone','android','mobile','phone',' app ','aplicacion','descargar'],
+     es:'Sí. El portal se usa desde la computadora o el celular, y en el teléfono se instala como una aplicación, con los KPIs del grupo en la primera pantalla. Cada empresa entra por su propia dirección, como tuempresa.finetia.com.ar.',
+     en:'Yes. The portal works from a computer or a phone, and on the phone it installs as an app, with the group’s KPIs on the first screen. Each company logs in at its own address, like yourcompany.finetia.com.ar.'},
     {id:'gracias',k:['gracias','muchas gracias','genial','perfecto','buenisimo','thanks','thank you','great'],p:0.5,boton:true,
      es:'¡De nada! Si querés, dejame tus datos y el equipo te escribe.',en:'You’re welcome! If you like, leave your details and the team will get in touch.'},
     {id:'saludo',k:[' hola','buenas','buen dia','buenos dias','buenas tardes',' hello',' hi ',' hey'],p:0.5,chips:true,
@@ -1299,12 +1310,20 @@ footer .small{grid-column:1/-1;padding-top:20px;border-top:1px solid #2B4A41;dis
     update();
     document.title=TITLES[LANG][current||'inicio'];
     requestAnimationFrame(moveInd);
-    if(save){try{localStorage.setItem('finetia-lang',LANG);}catch(_){}}
+    if(save){
+      try{localStorage.setItem('finetia-lang',LANG);}catch(_){}
+      if(location.search){try{history.replaceState(history.state,'',location.pathname);}catch(_){}}   /* la elección a mano le gana a un ?lang= de la dirección */
+    }
   };
   document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang,true)));
+  /* Qué idioma se muestra al llegar: 1) el que pide la dirección (finetia.com.ar/?lang=en, para mandar el enlace en inglés);
+     2) el que la persona eligió antes; 3) el del navegador. Los buscadores y las vistas previas (WhatsApp, LinkedIn) leen la
+     página con un navegador en inglés: a ellos se les muestra en español, que es la versión que tiene que quedar indexada. */
   let pref=null;
-  try{pref=localStorage.getItem('finetia-lang');}catch(_){}
-  if(!pref)pref=(navigator.language||'es').toLowerCase().startsWith('es')?'es':'en';
+  try{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='es')pref=q;}catch(_){}
+  if(!pref){try{pref=localStorage.getItem('finetia-lang');}catch(_){}}
+  const esRobot=/bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|lighthouse/i.test(navigator.userAgent||'');
+  if(!pref)pref=esRobot||(navigator.language||'es').toLowerCase().startsWith('es')?'es':'en';
 
   /* La dirección queda siempre como finetia.com.ar, sin #pestaña. Cada cambio de pestaña igual se
      guarda en el historial (Atrás vuelve a la anterior), y un enlace con #pestaña que llega de afuera
